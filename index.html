@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,user-scalable=no">
+<title>Shuttle Score</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Score screen: orange (THEM) on the far half, blue (YOU) on the near half -->
+  <button class="pad" id="them" aria-label="Point to them">
+    <span class="tag">THEM</span>
+    <span class="score" id="sThem">0</span>
+    <span id="serveThem"></span>
+  </button>
+  <button class="pad" id="you" aria-label="Point to you">
+    <span class="score" id="sYou">0</span>
+    <span id="serveYou"></span>
+    <span class="tag" id="gameTag">FIRST TO 21 · WIN BY 2</span>
+  </button>
+  <button id="undoBtn" aria-label="Hold to undo last point">
+    <svg id="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" /></svg>
+    <svg id="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+  </button>
+  <div id="hint"></div>
+  <div id="toast"></div>
+
+  <!-- Setup screen: points per game, swipe direction, theme -->
+  <div id="setup" class="screen">
+    <div id="setupTitle">POINTS PER GAME</div>
+    <button class="round" id="minus" aria-label="Fewer points">&#8722;</button>
+    <div id="limitVal">21</div>
+    <button class="round" id="plus" aria-label="More points">+</button>
+    <div id="limitHint">TURN BEZEL · WIN BY 2 · CAP 30</div>
+    <div id="presets">
+      <button class="chip" data-limit="11">11</button>
+      <button class="chip" data-limit="15">15</button>
+      <button class="chip" data-limit="21">21</button>
+    </div>
+    <div id="toggles">
+      <button class="chip small" id="swipeToggle">SWIPE ↓ = ME</button>
+      <button class="chip small" id="themeToggle">DARK</button>
+    </div>
+    <button class="btn alt-orange" id="startMatch">Start match</button>
+    <button class="link" id="resume">Resume</button>
+  </div>
+
+  <!-- End of match -->
+  <div id="over" class="screen">
+    <div id="overBand"></div>
+    <div id="overHead">
+      <div id="overSub"></div>
+      <div id="overTitle"></div>
+      <div id="overGames"></div>
+    </div>
+    <button class="btn" id="startOver">Start over</button>
+    <button class="btn alt" id="newMatch">New match</button>
+    <button class="link" id="undoOver">Undo last point</button>
+  </div>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/gesture.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

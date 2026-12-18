@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://shuttlescore.local/ShuttleScore" version="1.1.0" viewmodes="maximized">
+  <tizen:application id="ShtlScor01.ShuttleScore" package="ShtlScor01" required_version="5.5"/>
+  <content src="index.html"/>
+  <feature name="http://tizen.org/feature/screen.size.all"/>
+  <feature name="http://tizen.org/feature/input.rotating_bezel">true</feature>
+  <icon src="icon.png"/>
+  <name>Shuttle Score</name>
+  <tizen:profile name="wearable"/>
+  <tizen:privilege name="http://tizen.org/privilege/power"/>
+  <tizen:setting screen-orientation="portrait" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>

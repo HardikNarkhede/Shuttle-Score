@@ -1,0 +1,15 @@
+# Tizen build output and signing files
+.buildResult/
+*.wgt
+author-signature.xml
+signature*.xml
+.sign/
+# Tizen Studio project metadata (created on import)
+.project
+.tproject
+.settings/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
