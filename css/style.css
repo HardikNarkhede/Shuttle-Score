@@ -64,3 +64,9 @@ button{font-family:inherit}
 #newMatch{left:90px;top:262px;width:180px;height:46px;font-size:18px}
 #undoOver{left:95px;top:314px;width:170px}
 #over.them #startOver{background:var(--themBg);color:var(--themOn)}
+
+/* Who serves first */
+#serveThemBtn{background:var(--themBg);color:var(--themOn);clip-path:polygon(0 0,100% 0,100% 45%,0 55%);padding-bottom:180px}
+#serveYouBtn{background:var(--youBg);color:var(--youOn);clip-path:polygon(0 57%,100% 47%,100% 100%,0 100%);padding-top:180px}
+#serve .tag{font-size:22px;font-weight:700;letter-spacing:.06em}
+#serveTitle{position:absolute;left:0;width:360px;top:170px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--text);pointer-events:none}

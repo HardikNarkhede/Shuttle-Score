@@ -66,8 +66,12 @@
     $('resume').className = 'link' + (hasOpenMatch() ? ' on' : '');
     $('resume').textContent = hasOpenMatch() ? 'Resume ' + s.cur[0] + '-' + s.cur[1] : 'Resume';
   }
+  function renderServe() {
+    $('serve').className = view === 'serve' ? 'screen on' : 'screen';
+  }
   function render() {
     if (s) renderScore();
+    renderServe();
     renderOver();
     renderSetup();
     save();
@@ -84,11 +88,18 @@
   }
   function undo() { if (s && Engine.undo(s)) { toast('Point removed'); buzz(40); render(); } }
   function redo() { if (s && Engine.redo(s)) { toast('Point restored'); buzz(40); render(); } }
-  function firstServer() { return s && s.matchWinner !== null ? s.matchWinner : 0; }
+  var pendingLimit = 21;
+  /* Starting a match first asks who won the toss and serves first. */
   function startMatch(limit) {
-    s = Engine.fresh(firstServer(), limit);
+    pendingLimit = limit;
     set(LIMIT, String(limit));
+    view = 'serve';
+    render();
+  }
+  function chooseServer(p) {
+    s = Engine.fresh(p, pendingLimit);
     view = 'score';
+    buzz(30);
     render();
   }
   function startOver() { startMatch(Engine.limit(s)); }
@@ -182,12 +193,17 @@
   $('newMatch').addEventListener('click', openSetup);
   $('undoOver').addEventListener('click', undo);
 
+  /* ---------- who serves first ---------- */
+  $('serveYouBtn').addEventListener('click', function () { chooseServer(0); });
+  $('serveThemBtn').addEventListener('click', function () { chooseServer(1); });
+
   /* ---------- rotating bezel ---------- */
   /* Score screen: clockwise = point to YOU, counter-clockwise = point to THEM.
      Setup screen: clockwise = +1 point per game, counter-clockwise = -1. */
   var lastDetent = 0;
   document.addEventListener('rotarydetent', function (ev) {
     var d = ev.detail && ev.detail.direction;
+    if (view === 'serve') return;
     if (view === 'setup') {
       if (d === 'CW') setLimit(setupLimit + 1); else if (d === 'CCW') setLimit(setupLimit - 1);
       return;
@@ -199,10 +215,11 @@
   });
 
   /* ---------- hardware back key ---------- */
-  /* Score screen: open setup (the match is kept). Setup: resume if a match is open, else exit. */
+  /* Serve picker: back to setup. Score screen: open setup (the match is kept). Setup: resume if a match is open, else exit. */
   function exitApp() { try { tizen.application.getCurrentApplication().exit(); } catch (e) {} }
   window.addEventListener('tizenhwkey', function (ev) {
     if (ev.keyName !== 'back') return;
+    if (view === 'serve') { view = 'setup'; render(); return; }
     if (view === 'score' && hasOpenMatch()) openSetup();
     else if (view === 'setup' && hasOpenMatch()) resume();
     else exitApp();
